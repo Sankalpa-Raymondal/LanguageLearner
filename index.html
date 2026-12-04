@@ -24,6 +24,12 @@
       <button data-set="furi" data-val="hover">On hover</button>
       <button data-set="furi" data-val="off">Off</button>
     </div>
+    <div class="group" role="group" aria-label="Romaji">
+      <span class="label">Romaji</span>
+      <button data-set="romaji" data-val="on">Always</button>
+      <button data-set="romaji" data-val="hover">On hover</button>
+      <button data-set="romaji" data-val="off">Off</button>
+    </div>
     <div class="group" role="group" aria-label="English">
       <span class="label">English</span>
       <button data-set="en" data-val="on">Show</button>
@@ -52,7 +58,7 @@
         <tr><td>む (before a particle, as a verb ending)</td><td>ん</td><td>なむ → なん, けむ → けん</td></tr>
         <tr><td>くわ / ぐわ</td><td>か / が</td><td></td></tr>
       </table>
-      <p>Poems (<em>waka</em>, 5-7-5-7-7 syllables) are set apart in the text. Hover over or tap any sentence to highlight it and its translation together.</p>
+      <p>Poems (<em>waka</em>, 5-7-5-7-7 syllables) are set apart in the text. Hover over or tap any sentence to highlight it and its translation together; with Romaji set to “On hover”, its romanization appears underneath (on a phone, tap the Japanese to show it). Romaji follows the same recitation rules, e.g. たまふ → <em>tamau</em>, いみじう → <em>imijū</em>, なむ → <em>nan</em>.</p>
     </div>
   </details>
 
@@ -70,6 +76,9 @@
   <script src="data/kiritsubo-1.js"></script>
   <script src="data/kiritsubo-2.js"></script>
   <script src="data/kiritsubo-3.js"></script>
+  <script src="data/romaji-1.js"></script>
+  <script src="data/romaji-2.js"></script>
+  <script src="data/romaji-3.js"></script>
   <script>GENJI.render(document.getElementById('reader'));</script>
 </body>
 </html>

@@ -5,6 +5,7 @@ A parallel reader for learning classical Japanese: the original text of **Kirits
 ## Features
 
 - **Furigana on every kanji.** Readings are in modern pronunciation (e.g. 主上 → うえ, 内裏 → うち, 御 → おおん). They were added by hand because automatic tools misread classical Japanese.
+- **Romaji on hover.** Hover over a Japanese sentence (or tap it on a phone) to see it romanized, using classical recitation rules: たまふ → *tamau*, いみじう → *imijū*, なむ → *nan*. You can also set romaji to *Always* or *Off*.
 - **Sentence-aligned English.** Each Japanese sentence has its own row with its translation beside it. Hover over or tap a row to highlight it. Click a row number to get a link to that sentence.
 - **Study modes:**
   - Furigana: *Always*, *On hover*, or *Off*.
@@ -29,10 +30,11 @@ python -m http.server
 |---|---|
 | `index.html`, `css/`, `js/` | The reader |
 | `data/kiritsubo-*.js` | The chapter text: Japanese with `{漢字\|よみ}` ruby markup, then English, one row per sentence |
+| `data/romaji-*.js` | Hand-written romaji, one line per sentence row |
 | `source/kiritsubo-wikisource.txt` | The original text as downloaded from Wikisource |
 | `tools/check_text.py` | Checks that the annotated text exactly matches the source and that every kanji has a reading |
 
-To check the data after editing, run `python tools/check_text.py`.
+To check the data after editing, run `python tools/check_text.py`. To compare the hand-written romaji with a rule-based draft, run `python tools/romaji.py --compare`. Some differences are expected, because the draft can't always tell where one word ends and the next begins.
 
 ## Sources and licensing
 

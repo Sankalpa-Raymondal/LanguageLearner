@@ -189,6 +189,21 @@ a { color: var(--accent); }
 .row.poem .en { padding-left: 1.6em; font-style: italic; }
 .row.poem { border-left: 3px solid var(--accent); }
 
+/* romaji under each Japanese sentence */
+.romaji {
+  margin: .1rem 0 .2rem;
+  font-family: var(--en);
+  font-style: italic;
+  font-size: calc(1rem * var(--scale));
+  line-height: 1.5;
+  color: var(--accent);
+  display: none;
+}
+body[data-romaji="on"] .romaji,
+body[data-romaji="hover"] .row:hover .romaji,
+body[data-romaji="hover"] .row.show-romaji .romaji { display: block; }
+body[data-romaji="hover"] .jp { cursor: help; }
+
 /* ---------- reading options ---------- */
 body[data-furi="off"] .jp rt { visibility: hidden; }
 body[data-furi="hover"] .jp rt { opacity: 0; transition: opacity .12s; }

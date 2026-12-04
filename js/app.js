@@ -17,6 +17,12 @@
     });
   }
 
+  // Romaji: one line per row, in the same order as the rows (see data/romaji-1.js).
+  const romaji = [];
+  function addRomaji(text) {
+    text.replace(/\r/g, '').trim().split('\n').forEach(function (line) { romaji.push(line); });
+  }
+
   // Turn "{漢字|かんじ}" markup into <ruby> elements, appending to el.
   function appendRuby(el, text) {
     const re = /\{([^|}]+)\|([^}]+)\}/g;
@@ -62,13 +68,26 @@
         jp.lang = 'ja';
         appendLines(jp, row.jp, true);
 
+        const cell = document.createElement('div');
+        cell.className = 'jp-cell';
+        cell.append(jp);
+        if (romaji[n - 1]) {
+          const ro = document.createElement('p');
+          ro.className = 'romaji';
+          ro.lang = 'ja-Latn';
+          appendLines(ro, romaji[n - 1], false);
+          cell.append(ro);
+          // Tap/click the Japanese to pin its romaji open (for touch screens).
+          jp.addEventListener('click', function () { r.classList.toggle('show-romaji'); });
+        }
+
         const en = document.createElement('p');
         en.className = 'en';
         en.lang = 'en';
         appendLines(en, row.en, false);
         en.addEventListener('click', function () { en.classList.toggle('revealed'); });
 
-        r.append(num, jp, en);
+        r.append(num, cell, en);
         p.append(r);
       });
       root.append(p);
@@ -80,11 +99,12 @@
   function setupControls() {
     const body = document.body;
     const saved = JSON.parse(localStorage.getItem('genji-settings') || '{}');
-    const state = Object.assign({ furi: 'on', en: 'on', size: 0 }, saved);
+    const state = Object.assign({ furi: 'on', romaji: 'hover', en: 'on', size: 0 }, saved);
 
     function apply() {
       body.dataset.furi = state.furi;
       body.dataset.en = state.en;
+      body.dataset.romaji = state.romaji;
       body.style.setProperty('--scale', String(1 + state.size * 0.1));
       document.querySelectorAll('[data-set]').forEach(function (b) {
         b.setAttribute('aria-pressed', String(state[b.dataset.set] === b.dataset.val));
@@ -98,6 +118,9 @@
         if (b.dataset.set === 'en') {
           document.querySelectorAll('.en.revealed').forEach(function (e) { e.classList.remove('revealed'); });
         }
+        if (b.dataset.set === 'romaji') {
+          document.querySelectorAll('.row.show-romaji').forEach(function (e) { e.classList.remove('show-romaji'); });
+        }
         apply();
       });
     });
@@ -110,5 +133,5 @@
     apply();
   }
 
-  window.GENJI = { add: add, render: render };
+  window.GENJI = { add: add, addRomaji: addRomaji, render: render };
 })();

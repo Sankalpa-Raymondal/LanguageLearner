@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>源氏物語 · Kiritsubo — Japanese / English reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">The Tale of Genji · Chapter 1</p>
+    <h1><span lang="ja"><ruby>源氏物語<rt>げんじものがたり</rt></ruby>　<ruby>桐壺<rt>きりつぼ</rt></ruby></span></h1>
+    <p class="subtitle">Kiritsubo — The Paulownia Court</p>
+    <p class="byline">Original text by Murasaki Shikibu (c. 1000 CE), sentence by sentence beside an English translation.</p>
+  </header>
+
+  <nav class="toolbar" aria-label="Reading options">
+    <div class="group" role="group" aria-label="Furigana">
+      <span class="label">Furigana</span>
+      <button data-set="furi" data-val="on">Always</button>
+      <button data-set="furi" data-val="hover">On hover</button>
+      <button data-set="furi" data-val="off">Off</button>
+    </div>
+    <div class="group" role="group" aria-label="English">
+      <span class="label">English</span>
+      <button data-set="en" data-val="on">Show</button>
+      <button data-set="en" data-val="blur">Quiz (tap to reveal)</button>
+      <button data-set="en" data-val="off">Hide</button>
+    </div>
+    <div class="group" role="group" aria-label="Text size">
+      <span class="label">Size</span>
+      <button data-size="-1" aria-label="Smaller text">A−</button>
+      <button data-size="1" aria-label="Larger text">A+</button>
+    </div>
+  </nav>
+
+  <details class="guide">
+    <summary>How to read classical kana (pronunciation guide)</summary>
+    <div class="guide-body">
+      <p>The Japanese column uses the original <em>historical</em> kana spelling (歴史的仮名遣い). The furigana above kanji give the <em>modern</em> pronunciation. To read the kana parts aloud, apply these rules:</p>
+      <table>
+        <tr><th>Written</th><th>Read as</th><th>Example</th></tr>
+        <tr><td>は ひ ふ へ ほ (not at the start of a word)</td><td>わ い う え お</td><td>あはれ → あわれ, たまふ → たまう, 思ひ → おもい</td></tr>
+        <tr><td>ゐ ゑ を</td><td>い え お</td><td>据ゑて → すえて</td></tr>
+        <tr><td>ぢ づ</td><td>じ ず</td><td>いづれ → いずれ, めづらし → めずらし</td></tr>
+        <tr><td>あう / あふ (au)</td><td>おう (ō)</td><td>かう → こう, やうやう → ようよう</td></tr>
+        <tr><td>いう / いふ (iu)</td><td>ゆう (yū)</td><td>いふ（言ふ） → ゆう</td></tr>
+        <tr><td>えう / えふ (eu)</td><td>よう (yō)</td><td>けふ → きょう</td></tr>
+        <tr><td>む (before a particle, as a verb ending)</td><td>ん</td><td>なむ → なん, けむ → けん</td></tr>
+        <tr><td>くわ / ぐわ</td><td>か / が</td><td></td></tr>
+      </table>
+      <p>Poems (<em>waka</em>, 5-7-5-7-7 syllables) are set apart in the text. Hover over or tap any sentence to highlight it and its translation together.</p>
+    </div>
+  </details>
+
+  <main id="reader" class="reader" aria-live="polite">
+    <div class="col-heads" aria-hidden="true">
+      <span></span><span lang="ja">原文</span><span>English</span>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <p>Japanese text: 源氏物語「桐壺」, edited by Shibuya Eiichi (渋谷栄一校訂), via <a href="https://ja.wikisource.org/wiki/%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E/%E6%A1%90%E5%A3%BA">Japanese Wikisource</a>. Furigana and the sentence-aligned English translation were made for this site. Readings follow standard modern pronunciation; Heian-period pronunciation was different again.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="data/kiritsubo-1.js"></script>
+  <script src="data/kiritsubo-2.js"></script>
+  <script src="data/kiritsubo-3.js"></script>
+  <script>GENJI.render(document.getElementById('reader'));</script>
+</body>
+</html>

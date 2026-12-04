@@ -1,0 +1,218 @@
+:root {
+  --paper: #f7f3ea;
+  --ink: #2b2620;
+  --muted: #7a6f60;
+  --rule: #e2dacb;
+  --accent: #8c2f39;        /* lacquer red */
+  --wash: #efe6d4;          /* row highlight */
+  --furi: #8c2f39;
+  --scale: 1;
+  --jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --en: "EB Garamond", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1a17;
+    --ink: #e9e2d4;
+    --muted: #a39886;
+    --rule: #3a352d;
+    --accent: #e08a8f;
+    --wash: #2a2620;
+    --furi: #e08a8f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--en);
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+/* ---------- header ---------- */
+.masthead {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 1.5rem;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  font-size: .85rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.masthead h1 {
+  margin: .6rem 0 .2rem;
+  font-family: var(--jp);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: .08em;
+}
+.masthead h1 rt { font-size: .32em; letter-spacing: .1em; color: var(--muted); }
+.subtitle { margin: 0; font-size: 1.35rem; font-style: italic; }
+.byline { margin: .8rem auto 0; max-width: 36rem; color: var(--muted); }
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem 1.6rem;
+  padding: .7rem 1rem;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-block: 1px solid var(--rule);
+}
+.toolbar .group { display: flex; align-items: center; gap: .3rem; }
+.toolbar .label {
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: .25rem;
+}
+.toolbar button {
+  font: inherit;
+  font-size: .95rem;
+  padding: .25rem .7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toolbar button:hover { border-color: var(--accent); }
+.toolbar button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.toolbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- guide ---------- */
+.guide {
+  max-width: 1180px;
+  margin: 1.2rem auto 0;
+  padding: 0 1.5rem;
+  color: var(--muted);
+}
+.guide summary { cursor: pointer; font-style: italic; }
+.guide-body { color: var(--ink); padding: .5rem 0 0; max-width: 52rem; }
+.guide table { border-collapse: collapse; font-size: .95rem; }
+.guide th, .guide td {
+  text-align: left;
+  padding: .3rem .9rem .3rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.guide td:first-child, .guide td:nth-child(2), .guide td:nth-child(3) { font-family: var(--jp), var(--en); }
+
+/* ---------- reader ---------- */
+.reader {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+.col-heads, .row {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: 2rem;
+}
+.col-heads {
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.col-heads span[lang="ja"] { font-family: var(--jp); letter-spacing: .4em; }
+
+.para {
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row {
+  padding: .45rem .5rem;
+  margin: 0 -.5rem;
+  border-radius: 6px;
+  transition: background-color .15s;
+  scroll-margin-top: 5rem;
+}
+.row:hover, .row:target { background: var(--wash); }
+
+.num {
+  font-size: .75rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding-top: .55rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.num:hover { color: var(--accent); }
+
+.jp, .en { margin: 0; }
+
+.jp {
+  font-family: var(--jp);
+  font-size: calc(1.2rem * var(--scale));
+  line-height: 2.35;
+  letter-spacing: .03em;
+}
+.jp rt {
+  font-size: .5em;
+  color: var(--furi);
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.en {
+  font-size: calc(1.12rem * var(--scale));
+  line-height: 1.6;
+  padding-top: .35rem;
+}
+
+/* waka poems */
+.row.poem .jp { padding-left: 2.2em; font-weight: 600; }
+.row.poem .en { padding-left: 1.6em; font-style: italic; }
+.row.poem { border-left: 3px solid var(--accent); }
+
+/* ---------- reading options ---------- */
+body[data-furi="off"] .jp rt { visibility: hidden; }
+body[data-furi="hover"] .jp rt { opacity: 0; transition: opacity .12s; }
+body[data-furi="hover"] .jp ruby:hover rt { opacity: 1; }
+
+body[data-en="off"] .en { visibility: hidden; }
+body[data-en="blur"] .en { filter: blur(6px); cursor: pointer; transition: filter .2s; user-select: none; }
+body[data-en="blur"] .en.revealed { filter: none; user-select: auto; }
+
+/* ---------- footer ---------- */
+.colophon {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  font-size: .9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- small screens: stack Japanese above English ---------- */
+@media (max-width: 760px) {
+  .col-heads { display: none; }
+  .row { grid-template-columns: 2rem minmax(0, 1fr); }
+  .row .en { grid-column: 2; padding-top: .1rem; color: var(--muted); }
+  body[data-en="off"] .en { display: none; }
+  .row.poem .jp, .row.poem .en { padding-left: .8em; }
+}

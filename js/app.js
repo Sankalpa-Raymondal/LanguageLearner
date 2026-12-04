@@ -1,0 +1,114 @@
+// Parallel reader: parses the chapter data and renders aligned Japanese/English rows.
+(function () {
+  const paragraphs = [];
+
+  // Data format (see data/kiritsubo-1.js): rows separated by blank lines,
+  // each row "Japanese\nEnglish"; "---" separates paragraphs; "%" marks a poem.
+  function add(text) {
+    text.trim().split(/\n---\n/).forEach(function (para) {
+      const rows = para.trim().split(/\n\s*\n/).map(function (block) {
+        const lines = block.trim().split('\n');
+        let jp = lines[0];
+        const poem = jp.startsWith('%');
+        if (poem) jp = jp.slice(1);
+        return { jp: jp, en: lines[1] || '', poem: poem };
+      });
+      paragraphs.push(rows);
+    });
+  }
+
+  // Turn "{漢字|かんじ}" markup into <ruby> elements, appending to el.
+  function appendRuby(el, text) {
+    const re = /\{([^|}]+)\|([^}]+)\}/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) el.append(text.slice(last, m.index));
+      const ruby = document.createElement('ruby');
+      ruby.append(m[1]);
+      const rt = document.createElement('rt');
+      rt.textContent = m[2];
+      ruby.append(rt);
+      el.append(ruby);
+      last = re.lastIndex;
+    }
+    if (last < text.length) el.append(text.slice(last));
+  }
+
+  function appendLines(el, text, withRuby) {
+    text.split(' / ').forEach(function (line, i) {
+      if (i) el.append(document.createElement('br'));
+      if (withRuby) appendRuby(el, line); else el.append(line);
+    });
+  }
+
+  function render(root) {
+    let n = 0;
+    paragraphs.forEach(function (rows) {
+      const p = document.createElement('section');
+      p.className = 'para';
+      rows.forEach(function (row) {
+        n += 1;
+        const r = document.createElement('div');
+        r.className = 'row' + (row.poem ? ' poem' : '');
+        r.id = 's' + n;
+
+        const num = document.createElement('a');
+        num.className = 'num';
+        num.href = '#s' + n;
+        num.textContent = n;
+
+        const jp = document.createElement('p');
+        jp.className = 'jp';
+        jp.lang = 'ja';
+        appendLines(jp, row.jp, true);
+
+        const en = document.createElement('p');
+        en.className = 'en';
+        en.lang = 'en';
+        appendLines(en, row.en, false);
+        en.addEventListener('click', function () { en.classList.toggle('revealed'); });
+
+        r.append(num, jp, en);
+        p.append(r);
+      });
+      root.append(p);
+    });
+    setupControls();
+  }
+
+  // Reading options, remembered between visits.
+  function setupControls() {
+    const body = document.body;
+    const saved = JSON.parse(localStorage.getItem('genji-settings') || '{}');
+    const state = Object.assign({ furi: 'on', en: 'on', size: 0 }, saved);
+
+    function apply() {
+      body.dataset.furi = state.furi;
+      body.dataset.en = state.en;
+      body.style.setProperty('--scale', String(1 + state.size * 0.1));
+      document.querySelectorAll('[data-set]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(state[b.dataset.set] === b.dataset.val));
+      });
+      localStorage.setItem('genji-settings', JSON.stringify(state));
+    }
+
+    document.querySelectorAll('[data-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state[b.dataset.set] = b.dataset.val;
+        if (b.dataset.set === 'en') {
+          document.querySelectorAll('.en.revealed').forEach(function (e) { e.classList.remove('revealed'); });
+        }
+        apply();
+      });
+    });
+    document.querySelectorAll('[data-size]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.size = Math.max(-3, Math.min(6, state.size + Number(b.dataset.size)));
+        apply();
+      });
+    });
+    apply();
+  }
+
+  window.GENJI = { add: add, render: render };
+})();

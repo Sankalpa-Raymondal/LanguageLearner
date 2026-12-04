@@ -5,7 +5,7 @@
   // Data format (see data/kiritsubo-1.js): rows separated by blank lines,
   // each row "Japanese\nEnglish"; "---" separates paragraphs; "%" marks a poem.
   function add(text) {
-    text.trim().split(/\n---\n/).forEach(function (para) {
+    text.replace(/\r/g, '').trim().split(/\n---\n/).forEach(function (para) {
       const rows = para.trim().split(/\n\s*\n/).map(function (block) {
         const lines = block.trim().split('\n');
         let jp = lines[0];

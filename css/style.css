@@ -202,7 +202,54 @@ a { color: var(--accent); }
 body[data-romaji="on"] .romaji,
 body[data-romaji="hover"] .row:hover .romaji,
 body[data-romaji="hover"] .row.show-romaji .romaji { display: block; }
-body[data-romaji="hover"] .jp { cursor: help; }
+.jp { cursor: pointer; }
+
+/* ---------- dictionary popup (js/dict.js) ---------- */
+::highlight(dict) { background-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+.dict {
+  position: absolute;
+  z-index: 20;
+  width: min(27rem, calc(100vw - 16px));
+  max-height: 60vh;
+  overflow: auto;
+  padding: .7rem .9rem .8rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.dict-head { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid var(--rule); padding-bottom: .4rem; }
+.dict-word { font-family: var(--jp); font-size: 1.35rem; font-weight: 600; }
+.dict-links { display: flex; gap: .7rem; font-size: .85rem; margin-left: auto; }
+.dict-close {
+  font: inherit; font-size: 1.3rem; line-height: 1;
+  border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 .1rem;
+}
+.dict-close:hover { color: var(--accent); }
+.dict-list { list-style: none; margin: 0; padding: 0; }
+.dict-list > li { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.dict-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.dict-hw { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; }
+.dict-k { font-family: var(--jp); font-size: 1.1rem; }
+.dict-r { font-family: var(--jp); color: var(--muted); margin-left: -.4rem; }
+.dict-tag {
+  font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 0 .3rem; margin-left: .3rem;
+}
+.dict-from { font-family: var(--jp); font-size: .8rem; color: var(--muted); }
+.dict-senses { margin: .2rem 0 0; padding-left: 1.3rem; }
+.dict-pos { font-style: italic; color: var(--muted); }
+.dict-none { margin: .6rem 0 0; color: var(--muted); }
+@media (max-width: 600px) {
+  .dict {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+    width: auto; max-height: 50vh;
+    border-radius: 12px 12px 0 0;
+  }
+}
 
 /* ---------- reading options ---------- */
 body[data-furi="off"] .jp rt { visibility: hidden; }

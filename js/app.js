@@ -77,8 +77,7 @@
           ro.lang = 'ja-Latn';
           appendLines(ro, romaji[n - 1], false);
           cell.append(ro);
-          // Tap/click the Japanese to pin its romaji open (for touch screens).
-          jp.addEventListener('click', function () { r.classList.toggle('show-romaji'); });
+          // (Tapping a word opens the dictionary, which also shows the romaji: see js/dict.js.)
         }
 
         const en = document.createElement('p');

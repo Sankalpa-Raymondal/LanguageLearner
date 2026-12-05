@@ -79,11 +79,11 @@ To hanachitsuru warawa mo sonata ni irite fushinureba, tobakari sorane shite, hi
 “What if I make a fool of myself?” he thought, full of misgiving; but following the boy's lead he lifted the hanging of the curtain stand in the main room and tried to slip in very softly,
 “Ika ni zo, okogamashiki koto mo koso” to obosu ni, ito tsutsumashikeredo, michibiku mama ni, moya no kichō no katabira hikiagete, ito yawora iri tamau to suredo,
 
-{皆|みな}{静|しず}まれる{夜|よ}の、{御衣|おんぞ}のけはひやはらかなるしも、いとしるかりけり。
+{皆|みな}{静|しず}まれる{夜|よ}の、{御衣|おおんぞ}のけはひやはらかなるしも、いとしるかりけり。
 but in the hushed night the soft rustle of his robes was all too plain.
-mina shizumareru yo no, onzo no kewai yawaraka naru shimo, ito shirukarikeri.
+mina shizumareru yo no, ōn-zo no kewai yawaraka naru shimo, ito shirukarikeri.
 ---
-{女|おんな}は、さこそ{忘|わす}れたまふをうれしきに{思|おも}ひなせど、あやしく{夢|ゆめ}のやうなることを、{心|こころ}に{離|はな}るる{折|おり}なきころにて、
+{女|おおんな}は、さこそ{忘|わす}れたまふをうれしきに{思|おも}ひなせど、あやしく{夢|ゆめ}のやうなることを、{心|こころ}に{離|はな}るる{折|おり}なきころにて、
 The lady tried to tell herself she was glad he had forgotten her, but that strange, dreamlike night never left her mind in those days;
 Onna wa, sa koso wasure tamau o ureshiki ni omoinasedo, ayashiku yume no yō naru koto o, kokoro ni hanaruru ori naki koro nite,
 
@@ -151,9 +151,9 @@ Yo no naka o mada omoishiranu hodo yori wa, sarebamitaru kata nite, aeka ni mo o
 He meant not to tell her who he was; and if she later wondered how all this had come about, it would not matter for him,
 Ware to mo shiraseji to omōsedo, ika ni shite kakaru koto zo to, nochi ni omoimegurasan mo, waga tame ni wa koto ni mo aranedo,
 
-あのつらき{人|ひと}の、あながちに{名|な}をつつむも、さすがにいとほしければ、たびたびの{御|おん}{方違|かたたが}へにことつけたまひしさまを、いとよう{言|い}ひなしたまふ。
+あのつらき{人|ひと}の、あながちに{名|な}をつつむも、さすがにいとほしければ、たびたびの{御|おおん}{方違|かたたが}へにことつけたまひしさまを、いとよう{言|い}ひなしたまふ。
 but that cruel woman was so intent on guarding her name that he felt for her after all; so he cleverly made out that his repeated visits to avoid an unlucky direction had been a pretext to come for this girl.
-ano tsuraki hito no, anagachi ni na o tsutsumu mo, sasuga ni itōshikereba, tabitabi no onkatatagae ni kototsuke tamaishi sama o, ito yō iinashi tamau.
+ano tsuraki hito no, anagachi ni na o tsutsumu mo, sasuga ni itōshikereba, tabitabi no ōn-katatagae ni kototsuke tamaishi sama o, ito yō iinashi tamau.
 
 たどらむ{人|ひと}は{心得|こころえ}つべけれど、まだいと{若|わか}き{心地|ここち}に、さこそさし{過|す}ぎたるやうなれど、えしも{思|おも}ひ{分|わ}かず。
 Anyone who thought about it would have seen through it, but she was still very young, and for all her forwardness she could not work it out.
@@ -331,9 +331,9 @@ Iyo no Suke ni otorikeru mi koso”
 So he spoke, displeased.
 Nado, kokorozukinashi to omoite notamau.
 
-ありつる{小袿|こうちき}を、さすがに、{御衣|おんぞ}の{下|した}に{引|ひ}き{入|い}れて、{大殿籠|おおとのご}もれり。
+ありつる{小袿|こうちき}を、さすがに、{御衣|おおんぞ}の{下|した}に{引|ひ}き{入|い}れて、{大殿籠|おおとのご}もれり。
 Still, he took the jacket he had carried off, drew it under his own robes, and lay down to sleep.
-Aritsuru kouchiki o, sasuga ni, onzo no shita ni hikiirete, ōtonogomoreri.
+Aritsuru kouchiki o, sasuga ni, ōn-zo no shita ni hikiirete, ōtonogomoreri.
 
 {小君|こぎみ}を{御前|おまえ}に{臥|ふ}せて、よろづに{恨|うら}み、かつは、{語|かた}らひたまふ。
 He had Kogimi lie down beside him, reproaching him for everything and yet also talking fondly with him.
@@ -351,9 +351,9 @@ To mameyaka ni notamau o, ito wabishi to omoitari.
 He rested a while, but could not sleep.
 Shibashi uchiyasumi tamaedo, nerare tamawazu.
 
-{御硯|おんすずり}{急|いそ}ぎ{召|め}して、さしはへたる{御文|おんふみ}にはあらで、{畳紙|たとうがみ}に{手習|てならい}のやうに{書|か}きすさびたまふ。
+{御硯|おおんすずり}{急|いそ}ぎ{召|め}して、さしはへたる{御文|おおんふみ}にはあらで、{畳紙|たとうがみ}に{手習|てならい}のやうに{書|か}きすさびたまふ。
 He called hastily for his inkstone and, not as a proper letter, jotted on a fold of paper as if practising his hand:
-Onsuzuri isogi meshite, sashihaetaru onfumi ni wa arade, tatōgami ni tenarai no yō ni kakisusabi tamau.
+Ōn-suzuri isogi meshite, sashihaetaru ōn-fumi ni wa arade, tatōgami ni tenarai no yō ni kakisusabi tamau.
 ---
 %「{空蝉|うつせみ}の{身|み}をかへてける{木|こ}のもとに / なほ{人|ひと}がらのなつかしきかな」
 “Under the tree / where the locust left its shell / and changed itself, / still I find myself longing / for the person that she is.”
@@ -363,9 +363,9 @@ Onsuzuri isogi meshite, sashihaetaru onfumi ni wa arade, tatōgami ni tenarai no
 The boy tucked what he had written into the breast of his robe and kept it.
 To kaki tamaeru o, futokoro ni hikiirete motari.
 
-かの{人|ひと}もいかに{思|おも}ふらむと、いとほしけれど、かたがた{思|おも}ほしかへして、{御|おん}ことつけもなし。
+かの{人|ひと}もいかに{思|おも}ふらむと、いとほしけれど、かたがた{思|おも}ほしかへして、{御|おおん}ことつけもなし。
 Genji felt for the other girl too, wondering what she must be thinking, but on second thoughts sent her no message.
-Kano hito mo ika ni omouran to, itōshikeredo, katagata omōshikaeshite, onkototsuke mo nashi.
+Kano hito mo ika ni omouran to, itōshikeredo, katagata omōshikaeshite, ōn-kototsuke mo nashi.
 
 かの{薄衣|うすぎぬ}は、{小袿|こうちき}のいとなつかしき{人香|ひとが}に{染|し}めるを、{身近|みぢか}くならして{見|み}ゐたまへり。
 The thin robe, a jacket steeped in her dear scent, he kept close by him and gazed at.
@@ -387,9 +387,9 @@ Ito kō kokoroosanaki o, katsu wa ika ni omōsuran”
 So she shamed him.
 Tote, hazukashime tamau.
 
-{左右|ひだりみぎ}に{苦|くる}しう{思|おも}へど、かの{御|おん}{手習|てならい}{取|と}り{出|い}でたり。
+{左右|ひだりみぎ}に{苦|くる}しう{思|おも}へど、かの{御|おおん}{手習|てならい}{取|と}り{出|い}でたり。
 Torn between the two of them, he nevertheless brought out Genji's jottings.
-Hidarimigi ni kurushū omoedo, kano ontenarai toriidetari.
+Hidarimigi ni kurushū omoedo, kano ōn-tenarai toriidetari.
 
 さすがに、{取|と}りて{見|み}たまふ。
 She took them after all, and read.
@@ -407,17 +407,17 @@ Nishi no kimi mo, mono hazukashiki kokochi shite watari tamainikeri.
 Since no one else knew of it, she sat brooding in secret.
 Mata shiru hito mo naki koto nareba, hito shirezu uchinagamete itari.
 
-{小君|こぎみ}の{渡|わた}り{歩|あり}くにつけても、{胸|むね}のみ{塞|ふた}がれど、{御消息|おんしょうそこ}もなし。
+{小君|こぎみ}の{渡|わた}り{歩|あり}くにつけても、{胸|むね}のみ{塞|ふた}がれど、{御消息|おおんしょうそこ}もなし。
 Every time she saw Kogimi going back and forth her heart tightened, but there was no letter.
-Kogimi no watari ariku ni tsukete mo, mune nomi futagaredo, onshōsoko mo nashi.
+Kogimi no watari ariku ni tsukete mo, mune nomi futagaredo, ōn-shōsoko mo nashi.
 
 あさましと{思|おも}ひ{得|う}る{方|かた}もなくて、されたる{心|こころ}に、ものあはれなるべし。
 Not realising how shocking it all had been, in her forward young heart she must simply have felt sad.
 Asamashi to omoiuru kata mo nakute, saretaru kokoro ni, mono aware narubeshi.
 ---
-つれなき{人|ひと}も、さこそしづむれ、いとあさはかにもあらぬ{御気色|みけしき}を、ありしながらのわが{身|み}ならばと、{取|と}り{返|かえ}すものならねど、{忍|しの}びがたければ、この{御|おん}{畳紙|たとうがみ}の{片|かた}つ{方|かた}に、
+つれなき{人|ひと}も、さこそしづむれ、いとあさはかにもあらぬ{御気色|みけしき}を、ありしながらのわが{身|み}ならばと、{取|と}り{返|かえ}すものならねど、{忍|しの}びがたければ、この{御|おおん}{畳紙|たとうがみ}の{片|かた}つ{方|かた}に、
 The cold one too, for all her composure, saw that his feeling was far from shallow, and thought, “If only I were as I once was”; it could not be undone, yet she could not bear it, and on one side of that same folded paper she wrote:
-Tsurenaki hito mo, sa koso shizumure, ito asahaka ni mo aranu mikeshiki o, arishi nagara no waga mi naraba to, torikaesu mono naranedo, shinobigatakereba, kono ontatōgami no katatsukata ni,
+Tsurenaki hito mo, sa koso shizumure, ito asahaka ni mo aranu mikeshiki o, arishi nagara no waga mi naraba to, torikaesu mono naranedo, shinobigatakereba, kono ōn-tatōgami no katatsukata ni,
 ---
 %「{空蝉|うつせみ}の{羽|は}に{置|お}く{露|つゆ}の{木隠|こがく}れて / {忍|しの}び{忍|しの}びに{濡|ぬ}るる{袖|そで}かな」
 “Like the dew that lies / on the locust's shed wings, / hidden among the trees, / secretly, so secretly, / my sleeves are wet with tears.”

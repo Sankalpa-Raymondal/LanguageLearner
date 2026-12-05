@@ -6,7 +6,7 @@ window.GENJI_CHAPTERS = [
 {"n": 1, "slug": "kiritsubo", "jp": "桐壺", "kana": "きりつぼ", "romaji": "Kiritsubo", "en": "The Paulownia Court", "parts": 3},
 {"n": 2, "slug": "hahakigi", "jp": "帚木", "kana": "ははきぎ", "romaji": "Hahakigi", "en": "The Broom Tree", "parts": 9},
 {"n": 3, "slug": "utsusemi", "jp": "空蝉", "kana": "うつせみ", "romaji": "Utsusemi", "en": "The Shell of the Locust", "parts": 2},
-{"n": 4, "slug": "yugao", "jp": "夕顔", "kana": "ゆうがお", "romaji": "Yūgao", "en": "Evening Faces"},
+{"n": 4, "slug": "yugao", "jp": "夕顔", "kana": "ゆうがお", "romaji": "Yūgao", "en": "Evening Faces", "parts": 13},
 {"n": 5, "jp": "若紫", "romaji": "Wakamurasaki", "en": "Lavender"},
 {"n": 6, "jp": "末摘花", "romaji": "Suetsumuhana", "en": "The Safflower"},
 {"n": 7, "jp": "紅葉賀", "romaji": "Momiji no Ga", "en": "An Autumn Excursion"},

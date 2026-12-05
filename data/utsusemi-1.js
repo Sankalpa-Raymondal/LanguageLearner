@@ -23,17 +23,17 @@ Anagachi ni kakazurai tadoriyoran mo, hitowarokarubeku, mameyaka ni mezamashi to
 He left while it was still deep night, and the boy felt sorry for him, and lonely.
 Yobukō ide tamaeba, kono ko wa, ito itōshiku, sōzōshi to omou.
 ---
-{女|おんな}も、{並々|なみなみ}ならずかたはらいたしと{思|おも}ふに、{御消息|おんしょうそこ}も{絶|た}えてなし。
+{女|おおんな}も、{並々|なみなみ}ならずかたはらいたしと{思|おも}ふに、{御消息|おおんしょうそこ}も{絶|た}えてなし。
 The lady too was more troubled than she could say, yet no word at all came from him.
-Onna mo, naminami narazu katawaraitashi to omou ni, onshōsoko mo taete nashi.
+Onna mo, naminami narazu katawaraitashi to omou ni, ōn-shōsoko mo taete nashi.
 
 {思|おぼ}し{懲|こ}りにけると{思|おも}ふにも、「やがてつれなくて{止|や}みたまひなましかば{憂|う}からまし。
 Thinking he must have had enough of her, she reflected: “If he simply gave up and turned cold, it would hurt.
 Oboshikorinikeru to omou ni mo, “Yagate tsurenakute yami tamainamashikaba ukaramashi.
 
-しひていとほしき{御|おん}{振|ふ}る{舞|ま}ひの{絶|た}えざらむもうたてあるべし。
+しひていとほしき{御|おおん}{振|ふ}る{舞|ま}ひの{絶|た}えざらむもうたてあるべし。
 Yet if his distressing advances went on and on, that would be dreadful too.
-Shiite itōshiki onfurumai no taezaran mo utate arubeshi.
+Shiite itōshiki ōn-furumai no taezaran mo utate arubeshi.
 
 よきほどに、かくて{閉|と}ぢめてむ」と{思|おも}ふものから、ただならず、ながめがちなり。
 Better to end it here, while it can be ended well.” So she thought, yet she was not at peace, and often sat lost in thought.
@@ -55,7 +55,7 @@ Sarinubeki ori mite, taimen subeku tabakare” to notamaiwatareba, wazurawashike
 In his childish way he waited for a chance,
 Osanaki kokochi ni, ika naran ori to machiwataru ni,
 
-{紀伊守|きのかみ}{国|くに}に{下|くだ}りなどして、{女|おんな}どちのどやかなる{夕闇|ゆうやみ}の{道|みち}たどたどしげなる{紛|まぎ}れに、わが{車|くるま}にて{率|い}てたてまつる。
+{紀伊守|きのかみ}{国|くに}に{下|くだ}りなどして、{女|おおんな}どちのどやかなる{夕闇|ゆうやみ}の{道|みち}たどたどしげなる{紛|まぎ}れに、わが{車|くるま}にて{率|い}てたてまつる。
 and when the Governor of Kii had gone down to his province and only the women were left, at their ease, he brought Genji in his own carriage, under cover of the evening dark, when the road was hard to make out.
 Ki no Kami kuni ni kudari nado shite, onnadochi nodoyaka naru yūyami no michi tadotadoshige naru magire ni, waga kuruma nite ite tatematsuru.
 ---
@@ -87,9 +87,9 @@ said, “We can be seen from outside.”
 “Why is the lattice down, when it is so hot?” he asked,
 “Nazo, kō atsuki ni, kono kōshi wa orosaretaru” to toeba,
 ---
-「{昼|ひる}より、{西|にし}の{御方|おんかた}の{渡|わた}らせたまひて、{碁|ご}{打|う}たせたまふ」と{言|い}ふ。
+「{昼|ひる}より、{西|にし}の{御方|おおんかた}の{渡|わた}らせたまひて、{碁|ご}{打|う}たせたまふ」と{言|い}ふ。
 and they said, “The lady from the west wing came over at midday, and they are playing Go.”
-“Hiru yori, nishi no onkata no watarase tamaite, go utase tamau” to iu.
+“Hiru yori, nishi no ōn-kata no watarase tamaite, go utase tamau” to iu.
 ---
 さて{向|む}かひゐたらむを{見|み}ばや、と{思|おも}ひて、やをら{歩|あゆ}み{出|い}でて、{簾|すだれ}のはさまに{入|い}りたまひぬ。
 “I would like to see them sitting face to face,” Genji thought, and he quietly stepped out and slipped in between the blinds.
@@ -201,5 +201,5 @@ kaku uchitoketaru hito no arisama kaimami nado wa, mada shi tamawazaritsuru koto
 
 {何心|なにごころ}もなうさやかなるはいとほしながら、{久|ひさ}しう{見|み}たまはまほしきに、{小君|こぎみ}{出|い}で{来|く}る{心地|ここち}すれば、やをら{出|い}でたまひぬ。
 so although he felt sorry for them, unsuspecting and in full view, he wanted to go on watching; but sensing that Kogimi was coming out, he quietly slipped away.
-nanigokoro mo nō sayaka naru wa itōshinagara, hisashū mi tamawamahoshiki ni, Kogimi idekuru kokochi sureba, yawora ide tamainu.
+nanigokoro mo nō sayaka naru wa itōshinagara, hisashū mi tamawamaoshiki ni, Kogimi idekuru kokochi sureba, yawora ide tamainu.
 `);

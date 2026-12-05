@@ -2,8 +2,8 @@
 (function () {
   const paragraphs = [];
 
-  // Data format (see data/kiritsubo-1.js): rows separated by blank lines,
-  // each row "Japanese\nEnglish"; "---" separates paragraphs; "%" marks a poem.
+  // Data format (see data/kiritsubo-1.js): rows separated by blank lines, each row
+  // "Japanese\nEnglish\nRomaji"; "---" separates paragraphs; "%" marks a poem.
   function add(text) {
     text.replace(/\r/g, '').trim().split(/\n---\n/).forEach(function (para) {
       const rows = para.trim().split(/\n\s*\n/).map(function (block) {
@@ -11,16 +11,10 @@
         let jp = lines[0];
         const poem = jp.startsWith('%');
         if (poem) jp = jp.slice(1);
-        return { jp: jp, en: lines[1] || '', poem: poem };
+        return { jp: jp, en: lines[1] || '', ro: lines[2] || '', poem: poem };
       });
       paragraphs.push(rows);
     });
-  }
-
-  // Romaji: one line per row, in the same order as the rows (see data/romaji-1.js).
-  const romaji = [];
-  function addRomaji(text) {
-    text.replace(/\r/g, '').trim().split('\n').forEach(function (line) { romaji.push(line); });
   }
 
   // Turn "{漢字|かんじ}" markup into <ruby> elements, appending to el.
@@ -95,13 +89,13 @@
         const cell = document.createElement('div');
         cell.className = 'jp-cell';
         cell.append(jp);
-        if (romaji[n - 1]) {
+        if (row.ro) {
           const ro = document.createElement('p');
           ro.className = 'romaji';
           ro.lang = 'ja-Latn';
           const spans = words[n - 1];
-          const count = (romaji[n - 1].match(WORD) || []).length;
-          appendRomaji(ro, romaji[n - 1], !!spans && spans.length === count);
+          const count = (row.ro.match(WORD) || []).length;
+          appendRomaji(ro, row.ro, !!spans && spans.length === count);
           cell.append(ro);
           // (Tapping a word opens the dictionary, which also shows the romaji: see js/dict.js.)
         }
@@ -158,5 +152,71 @@
     apply();
   }
 
-  window.GENJI = { add: add, addRomaji: addRomaji, render: render };
+  // ---- chapters: ?ch=N picks the chapter; its data files are loaded on demand.
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('Could not load ' + src)); };
+      document.body.append(s);
+    });
+  }
+
+  function chapterUrl(c) { return '?ch=' + c.n; }
+
+  function start() {
+    const all = window.GENJI_CHAPTERS;
+    const ready = all.filter(function (c) { return c.parts; });
+    const want = Number(new URLSearchParams(location.search).get('ch')) || 1;
+    const ch = ready.find(function (c) { return c.n === want; }) || ready[0];
+
+    // chapter menu: every chapter is listed; ones not made yet are greyed out
+    const menu = document.getElementById('chapter');
+    all.forEach(function (c) {
+      const o = document.createElement('option');
+      o.value = c.n;
+      o.textContent = c.n + '. ' + c.jp + ' ' + c.romaji + (c.parts ? '' : ' (not yet)');
+      o.disabled = !c.parts;
+      o.selected = c === ch;
+      menu.append(o);
+    });
+    menu.addEventListener('change', function () { location.search = '?ch=' + menu.value; });
+
+    // masthead, title and source link
+    document.title = '源氏物語 · ' + ch.romaji + ' — Japanese / English reader';
+    document.getElementById('eyebrow').textContent = 'The Tale of Genji · Chapter ' + ch.n + ' of ' + all.length;
+    const h1 = document.getElementById('chapter-title');
+    h1.textContent = '';
+    appendRuby(h1, '{源氏物語|げんじものがたり}　{' + ch.jp + '|' + ch.kana + '}');
+    document.getElementById('subtitle').textContent = ch.romaji + ' — ' + ch.en;
+    const src = document.getElementById('source-link');
+    src.href = 'https://ja.wikisource.org/wiki/' + encodeURIComponent('源氏物語/' + ch.jp);
+    document.getElementById('source-title').textContent = '源氏物語「' + ch.jp + '」';
+
+    // previous / next chapter links under the text
+    const i = ready.indexOf(ch);
+    const nav = document.getElementById('chapter-nav');
+    [[ready[i - 1], '← '], [ready[i + 1], '']].forEach(function (pair, k) {
+      const c = pair[0];
+      const a = document.createElement(c ? 'a' : 'span');
+      if (c) {
+        a.href = chapterUrl(c);
+        a.textContent = (k ? '' : '← ') + c.n + '. ' + c.jp + ' ' + c.romaji + (k ? ' →' : '');
+      }
+      nav.append(a);
+    });
+
+    const files = [];
+    for (let k = 1; k <= ch.parts; k++) files.push('data/' + ch.slug + '-' + k + '.js');
+    files.push('data/words-' + ch.slug + '.js');
+    window.GENJI_WORDS = null;
+    files.reduce(function (p, f) { return p.then(function () { return loadScript(f); }); }, Promise.resolve())
+      .then(function () { render(document.getElementById('reader')); })
+      .catch(function (e) {
+        document.getElementById('reader').append(e.message);
+      });
+  }
+
+  window.GENJI = { add: add, render: render, start: start };
 })();

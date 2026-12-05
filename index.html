@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>源氏物語 · Kiritsubo — Japanese / English reader</title>
+  <title>源氏物語 — Japanese / English reader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -11,13 +11,17 @@
 </head>
 <body>
   <header class="masthead">
-    <p class="eyebrow">The Tale of Genji · Chapter 1</p>
-    <h1><span lang="ja"><ruby>源氏物語<rt>げんじものがたり</rt></ruby>　<ruby>桐壺<rt>きりつぼ</rt></ruby></span></h1>
-    <p class="subtitle">Kiritsubo — The Paulownia Court</p>
+    <p class="eyebrow" id="eyebrow">The Tale of Genji</p>
+    <h1 id="chapter-title" lang="ja">源氏物語</h1>
+    <p class="subtitle" id="subtitle"></p>
     <p class="byline">Original text by Murasaki Shikibu (c. 1000 CE), sentence by sentence beside an English translation.</p>
   </header>
 
   <nav class="toolbar" aria-label="Reading options">
+    <div class="group">
+      <label class="label" for="chapter">Chapter</label>
+      <select id="chapter"></select>
+    </div>
     <div class="group" role="group" aria-label="Furigana">
       <span class="label">Furigana</span>
       <button data-set="furi" data-val="on">Always</button>
@@ -68,21 +72,16 @@
       <span></span><span lang="ja">原文</span><span>English</span>
     </div>
   </main>
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Chapters"></nav>
 
   <footer class="colophon">
-    <p>Japanese text: 源氏物語「桐壺」, edited by Shibuya Eiichi (渋谷栄一校訂), via <a href="https://ja.wikisource.org/wiki/%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E/%E6%A1%90%E5%A3%BA">Japanese Wikisource</a>. Furigana and the sentence-aligned English translation were made for this site. Readings follow standard modern pronunciation; Heian-period pronunciation was different again.</p>
+    <p>Japanese text: <span id="source-title">源氏物語</span>, edited by Shibuya Eiichi (渋谷栄一校訂), via <a id="source-link" href="https://ja.wikisource.org/wiki/%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E">Japanese Wikisource</a>. Furigana and the sentence-aligned English translation were made for this site. Readings follow standard modern pronunciation; Heian-period pronunciation was different again.</p>
     <p>Dictionary: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a>, © the Electronic Dictionary Research and Development Group, used under <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
   </footer>
 
   <script src="js/app.js"></script>
-  <script src="data/kiritsubo-1.js"></script>
-  <script src="data/kiritsubo-2.js"></script>
-  <script src="data/kiritsubo-3.js"></script>
-  <script src="data/romaji-1.js"></script>
-  <script src="data/romaji-2.js"></script>
-  <script src="data/romaji-3.js"></script>
-  <script src="data/words.js"></script>
-  <script>GENJI.render(document.getElementById('reader'));</script>
+  <script src="data/chapters.js"></script>
+  <script>GENJI.start();</script>
   <script src="js/dict.js"></script>
 </body>
 </html>

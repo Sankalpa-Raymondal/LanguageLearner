@@ -1,7 +1,7 @@
 """Rule-based romanization of the annotated text (classical recitation style).
 
-Used as a cross-check for the hand-written romaji in data/romaji-*.js:
-    python tools/romaji.py            # print the rule-based draft, one row per line
+Used as a cross-check for the hand-written romaji (third line of each row):
+    python tools/romaji.py [slug]     # print the rule-based draft, one row per line
     python tools/romaji.py --compare  # list rows where the hand-written romaji
                                       # differs from the draft (spaces/punctuation ignored)
 
@@ -15,7 +15,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_text import load_rows, RUBY  # noqa: E402
+from check_text import chapters, load_rows, RUBY  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -117,33 +117,24 @@ def normalize(s):
     return re.sub(r"o[ou]+|uu+", lambda m: m.group(0)[0], s)
 
 
-def draft_rows():
-    rows = load_rows()
-    out = []
-    for _, lines in rows:
-        jp = lines[0].lstrip("%")
-        out.append(romanize(kana_pron(jp)))
-    return out
-
-
 def main():
-    drafts = draft_rows()
-    if "--compare" not in sys.argv:
-        for i, d in enumerate(drafts, 1):
-            print(i, d)
-        return 0
-    hand = []
-    for f in sorted((ROOT / "data").glob("romaji-*.js")):
-        text = f.read_text(encoding="utf-8").split("`")[1]
-        hand += text.replace("\r", "").strip().split("\n")
-    if len(hand) != len(drafts):
-        print(f"Row count differs: romaji {len(hand)} vs text {len(drafts)}")
+    slugs = [a for a in sys.argv[1:] if not a.startswith("--")]
     bad = 0
-    for i, (d, h) in enumerate(zip(drafts, hand), 1):
-        if normalize(d) != normalize(h):
-            bad += 1
-            print(f"{i}\n  draft: {d}\n  hand:  {h}")
-    print(f"{bad} rows differ")
+    for ch in chapters(slugs):
+        rows = [lines for _, lines in load_rows(ch["slug"])]
+        drafts = [romanize(kana_pron(r[0].lstrip("%"))) for r in rows]
+        if "--compare" not in sys.argv:
+            for i, d in enumerate(drafts, 1):
+                print(ch["slug"], i, d)
+            continue
+        print(f"== {ch['slug']}")
+        for i, (d, r) in enumerate(zip(drafts, rows), 1):
+            h = r[2] if len(r) > 2 else ""
+            if normalize(d) != normalize(h):
+                bad += 1
+                print(f"{i}\n  draft: {d}\n  hand:  {h}")
+    if "--compare" in sys.argv:
+        print(f"{bad} rows differ")
     return 0
 
 

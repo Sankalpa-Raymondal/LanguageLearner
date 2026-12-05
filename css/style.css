@@ -205,6 +205,9 @@ body[data-romaji="hover"] .row.show-romaji .romaji { display: block; }
 .jp { cursor: pointer; }
 
 /* ---------- dictionary popup (js/dict.js) ---------- */
+.rw { cursor: pointer; border-radius: 3px; }
+.rw:hover, .rw.active { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+::highlight(word) { background-color: color-mix(in srgb, var(--accent) 14%, transparent); }
 ::highlight(dict) { background-color: color-mix(in srgb, var(--accent) 22%, transparent); }
 .dict {
   position: absolute;
@@ -223,6 +226,7 @@ body[data-romaji="hover"] .row.show-romaji .romaji { display: block; }
 }
 .dict-head { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid var(--rule); padding-bottom: .4rem; }
 .dict-word { font-family: var(--jp); font-size: 1.35rem; font-weight: 600; }
+.dict-romaji { font-style: italic; color: var(--accent); }
 .dict-links { display: flex; gap: .7rem; font-size: .85rem; margin-left: auto; }
 .dict-close {
   font: inherit; font-size: 1.3rem; line-height: 1;

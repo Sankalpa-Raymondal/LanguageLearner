@@ -101,10 +101,12 @@
 
   const WA = { 'は': 'わ', 'ひ': 'い', 'ふ': 'う', 'へ': 'え', 'ほ': 'お' };
 
-  // s, its modern spelling, and that with a medial はひふへほ read as わいうえお (あはれ → あわれ)
+  // s, its modern spelling, that with a medial はひふへほ read as わいうえお (あはれ → あわれ),
+  // and with む read as ん (やむごとなき → やんごとなき); see variants() in tools/build_dict.py
   function variants(s) {
     const m = modernize(s);
-    return new Set([s, m, m.slice(0, 1) + m.slice(1).replace(/[はひふへほ]/g, function (c) { return WA[c]; })]);
+    const w = m.slice(0, 1) + m.slice(1).replace(/[はひふへほ]/g, function (c) { return WA[c]; });
+    return new Set([s, m, w, w.slice(0, 1) + w.slice(1).replace(/む/g, 'ん')]);
   }
 
   function candidates(s) {
@@ -126,9 +128,10 @@
   const old = function (e) { return e[3].some(function (s) { return s[1].indexOf('arch') >= 0 || s[1].indexOf('dated') >= 0; }); };
   const archaic = function (e) { return e[3].some(function (s) { return s[1].indexOf('arch') >= 0; }); };
 
-  function lookup(m, i) {
+  // Entries for text starting at i, longest first; never past `end` if given.
+  function lookup(m, i, end) {
     const found = new Map();
-    const max = Math.min(D.maxLen, m.text.length - i);
+    const max = Math.min(D.maxLen, (end || m.text.length) - i);
     for (let n = max; n >= 1; n--) {
       const s = m.text.slice(i, i + n);
       if (PUNCT.test(s[s.length - 1])) continue;
@@ -184,13 +187,17 @@
     return out.join(', ');
   }
 
-  function renderEntries(box, results, clicked) {
+  function renderEntries(box, results, clicked, romaji) {
     box.textContent = '';
     const head = el('div', 'dict-head');
-    const word = results.length ? results[0].text : clicked;
-    const h = el('span', 'dict-word', word);
+    const h = el('span', 'dict-word', clicked);
     h.lang = 'ja';
     head.append(h);
+    if (romaji) {
+      const ro = el('span', 'dict-romaji', romaji);
+      ro.lang = 'ja-Latn';
+      head.append(ro);
+    }
     const q = results.length ? (results[0].e[0][0] || results[0].e[1][0]) : clicked;
     const links = el('span', 'dict-links');
     links.append(link('https://jisho.org/search/' + encodeURIComponent(q), 'Jisho'),
@@ -254,22 +261,45 @@
     pop.style.top = (top + window.scrollY) + 'px';
   }
 
-  function highlight(range) {
+  function highlight(range, name) {
+    name = name || 'dict';
     if (window.CSS && CSS.highlights && window.Highlight) {
-      if (range) CSS.highlights.set('dict', new Highlight(range)); else CSS.highlights.delete('dict');
+      if (range) CSS.highlights.set(name, new Highlight(range)); else CSS.highlights.delete(name);
     }
+  }
+
+  // ---- words, from the hand-written romaji (data/words.js, built by tools/build_words.py)
+  function rowNumber(el) { return Number(el.closest('.row').id.slice(1)); }
+
+  // The romaji word (index k) whose Japanese contains character i, or -1.
+  function wordAt(n, i) {
+    const spans = (window.GENJI_WORDS || [])[n - 1] || [];
+    for (let k = 0; k < spans.length; k++) if (spans[k][0] <= i && i < spans[k][1]) return k;
+    return -1;
+  }
+
+  function romajiWord(row, k) {
+    return row.querySelector('.rw[data-w="' + k + '"]');
   }
 
   function hide() {
     if (pop) pop.hidden = true;
     highlight(null);
+    document.querySelectorAll('.rw.active').forEach(function (w) { w.classList.remove('active'); });
     if (openRow) openRow.classList.remove('show-romaji');
     openRow = null;
   }
 
-  function show(jp, i) {
+  // Look up the word at character i of jp. If the romaji marks a word there, the
+  // whole word (k) is looked up; otherwise the longest dictionary match from i.
+  function show(jp, i, k) {
     const m = model(jp);
     if (i < 0 || i >= m.text.length || PUNCT.test(m.text[i])) { hide(); return; }
+    const n = rowNumber(jp);
+    if (k == null) k = wordAt(n, i);
+    const span = k >= 0 ? window.GENJI_WORDS[n - 1][k] : null;
+    if (span) i = span[0];
+    document.querySelectorAll('.rw.active').forEach(function (w) { w.classList.remove('active'); });
     if (!pop) {
       pop = el('div', 'dict');
       pop.setAttribute('role', 'dialog');
@@ -285,12 +315,14 @@
     pop.textContent = 'Loading dictionary…';
     const anchor = spanRange(m, i, i + 1);
     place(anchor.getBoundingClientRect());
+    const rw = span ? romajiWord(row, k) : null;
+    if (rw) rw.classList.add('active');
     load().then(function () {
-      const results = lookup(m, i);
-      const len = results.length ? results[0].len : 1;
-      const range = spanRange(m, i, i + len);
+      const results = lookup(m, i, span && span[1]);
+      const end = span ? span[1] : i + (results.length ? results[0].len : 1);
+      const range = spanRange(m, i, end);
       highlight(range);
-      renderEntries(pop, results, m.text.slice(i, i + 1));
+      renderEntries(pop, results, m.text.slice(i, end), rw && rw.textContent);
       place(range.getClientRects()[0] || range.getBoundingClientRect());
     }, function () {
       pop.textContent = 'Could not load the dictionary.';
@@ -330,8 +362,25 @@
     return -1;
   }
 
+  function romajiTarget(t) {
+    const rw = t.closest && t.closest('.rw');
+    if (!rw) return null;
+    const n = rowNumber(rw), k = Number(rw.dataset.w);
+    const span = window.GENJI_WORDS[n - 1][k];
+    if (!span || span[0] === span[1]) return null;
+    return { jp: rw.closest('.row').querySelector('.jp'), k: k, span: span };
+  }
+
+  // Hovering a romaji word highlights the Japanese it spells.
+  document.addEventListener('mouseover', function (ev) {
+    const t = romajiTarget(ev.target);
+    highlight(t ? spanRange(model(t.jp), t.span[0], t.span[1]) : null, 'word');
+  });
+
   document.addEventListener('click', function (ev) {
     if (pop && pop.contains(ev.target)) return;
+    const t = romajiTarget(ev.target);
+    if (t) { show(t.jp, t.span[0], t.k); return; }
     const jp = ev.target.closest && ev.target.closest('.jp');
     if (!jp) { hide(); return; }
     if (window.getSelection && String(window.getSelection())) return; // let people select text

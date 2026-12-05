@@ -92,9 +92,11 @@ WA = str.maketrans("はひふへほ", "わいうえお")
 
 
 def variants(s):
-    """s, its modern spelling, and that with a medial はひふへほ read as わいうえお (あはれ → あわれ)."""
+    """s, its modern spelling, that with a medial はひふへほ read as わいうえお (あはれ → あわれ),
+    and with む read as ん (やむごとなき → やんごとなき)."""
     m = modernize(s)
-    return list(dict.fromkeys([s, m, m[:1] + m[1:].translate(WA)]))
+    w = m[:1] + m[1:].translate(WA)
+    return list(dict.fromkeys([s, m, w, w[:1] + w[1:].replace("む", "ん")]))
 
 
 def candidates(s):

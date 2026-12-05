@@ -47,7 +47,31 @@
     });
   }
 
+  // Romaji with each word in its own <span class="rw" data-w="k">, so that it can be
+  // looked up. Words are letter runs, split the same way as tools/build_words.py.
+  const WORD = /[A-Za-zāīūēōĀĪŪĒŌ]+/g;
+  function appendRomaji(el, line, linked) {
+    let k = 0;
+    line.split(' / ').forEach(function (part, i) {
+      if (i) el.append(document.createElement('br'));
+      if (!linked) { el.append(part); return; }
+      let last = 0, m;
+      WORD.lastIndex = 0;
+      while ((m = WORD.exec(part))) {
+        if (m.index > last) el.append(part.slice(last, m.index));
+        const w = document.createElement('span');
+        w.className = 'rw';
+        w.dataset.w = k++;
+        w.textContent = m[0];
+        el.append(w);
+        last = WORD.lastIndex;
+      }
+      if (last < part.length) el.append(part.slice(last));
+    });
+  }
+
   function render(root) {
+    const words = window.GENJI_WORDS || [];
     let n = 0;
     paragraphs.forEach(function (rows) {
       const p = document.createElement('section');
@@ -75,7 +99,9 @@
           const ro = document.createElement('p');
           ro.className = 'romaji';
           ro.lang = 'ja-Latn';
-          appendLines(ro, romaji[n - 1], false);
+          const spans = words[n - 1];
+          const count = (romaji[n - 1].match(WORD) || []).length;
+          appendRomaji(ro, romaji[n - 1], !!spans && spans.length === count);
           cell.append(ro);
           // (Tapping a word opens the dictionary, which also shows the romaji: see js/dict.js.)
         }

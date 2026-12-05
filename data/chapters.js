@@ -4,7 +4,7 @@
 // English titles follow Edward Seidensticker's translation.
 window.GENJI_CHAPTERS = [
 {"n": 1, "slug": "kiritsubo", "jp": "桐壺", "kana": "きりつぼ", "romaji": "Kiritsubo", "en": "The Paulownia Court", "parts": 3},
-{"n": 2, "slug": "hahakigi", "jp": "帚木", "kana": "ははきぎ", "romaji": "Hahakigi", "en": "The Broom Tree"},
+{"n": 2, "slug": "hahakigi", "jp": "帚木", "kana": "ははきぎ", "romaji": "Hahakigi", "en": "The Broom Tree", "parts": 9},
 {"n": 3, "slug": "utsusemi", "jp": "空蝉", "kana": "うつせみ", "romaji": "Utsusemi", "en": "The Shell of the Locust"},
 {"n": 4, "slug": "yugao", "jp": "夕顔", "kana": "ゆうがお", "romaji": "Yūgao", "en": "Evening Faces"},
 {"n": 5, "jp": "若紫", "romaji": "Wakamurasaki", "en": "Lavender"},

@@ -59,6 +59,10 @@ def check(ch):
         for ch_ in KANJI.findall(RUBY.sub("", jp)):
             ok = False
             print(f"[{name}] kanji without reading: {ch_!r} in {jp[:40]}...")
+        bad = set(re.sub(r"[A-Za-zāīūēōĀĪŪĒŌ\s.,;:!?’‘“”'()\-/—…]", "", lines[2]))
+        if bad:
+            ok = False
+            print(f"[{name}] unexpected characters {sorted(bad)} in romaji: {lines[2][:50]}...")
         jp_all.append(surface(jp))
 
     src = (ROOT / "source" / f"{ch['slug']}-wikisource.txt").read_text(encoding="utf-8")
